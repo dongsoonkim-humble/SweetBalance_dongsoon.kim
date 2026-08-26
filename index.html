@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>김동순의 홈페이지</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #faf8f4;
+    --ink: #2b2621;
+    --muted: #8a8072;
+    --rule: #e4ddd0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1a17;
+      --ink: #efe9df;
+      --muted: #9c9284;
+      --rule: #3a352d;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #1c1a17;
+    --ink: #efe9df;
+    --muted: #9c9284;
+    --rule: #3a352d;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+  }
+
+  main {
+    text-align: center;
+    padding: 2rem;
+  }
+
+  h1 {
+    font-family: "Noto Serif KR", "Batang", serif;
+    font-weight: 600;
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    margin: 0 0 1rem;
+    text-wrap: balance;
+  }
+
+  .rule {
+    width: 2.5rem;
+    height: 1px;
+    background: var(--rule);
+    margin: 0 auto 1rem;
+  }
+
+  time {
+    display: block;
+    font-size: 1rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+  <main>
+    <h1>안녕하세요, 김동순입니다</h1>
+    <div class="rule"></div>
+    <time id="today"></time>
+  </main>
+  <script>
+    const el = document.getElementById("today");
+    const now = new Date();
+    el.textContent = now.toLocaleDateString("ko-KR", {
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+      weekday: "long",
+    });
+    el.dateTime = now.toISOString().slice(0, 10);
+  </script>
+</body>
+</html>
